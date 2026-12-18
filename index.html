@@ -114,7 +114,7 @@
     .progress {
       width: 100%;
       height: 18px;
-      margin: 0 auto 8px;
+      margin: 0 auto -7px;
       box-sizing: border-box;
       border: 1px solid var(--ink);
       background: var(--bg);
@@ -130,11 +130,12 @@
         rgba(255, 255, 255, 0.55) 0 6px,
         rgba(255, 255, 255, 0) 6px 12px
       );
+      background-size: 17px 17px;
       animation: progress-stripes 1s linear infinite;
     }
     @keyframes progress-stripes {
       from { background-position: 0 0; }
-      to { background-position: 16.97px 0; }
+      to { background-position: 17px 0; }
     }
     .webamp-container {
       position: relative;
