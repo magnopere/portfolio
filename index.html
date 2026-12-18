@@ -120,6 +120,14 @@
       background: var(--bg);
       overflow: hidden;
     }
+    .progress-label {
+      margin: 0 auto 4px;
+      font-size: 12px;
+      font-weight: normal;
+      line-height: 1;
+      color: var(--ink);
+      text-align: center;
+    }
     .progress-fill {
       width: var(--progress);
       height: 100%;
@@ -191,6 +199,7 @@
           </div>
           <div class="boxcontent">
             <img src="assets/usagi-run.gif" alt="Chibi Usagi girl running" class="runner">
+            <div class="progress-label" aria-hidden="true">8%</div>
             <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
           </div>
         </div>
@@ -258,6 +267,14 @@
       taglineDots.textContent = ".".repeat(dots);
     }, 400);
     setInterval(cycleTagline, 6000);
+
+    const progressLabel = document.querySelector(".progress-label");
+    if (progressLabel) {
+      const progressValue = getComputedStyle(document.documentElement)
+        .getPropertyValue("--progress")
+        .trim();
+      if (progressValue) progressLabel.textContent = progressValue;
+    }
   </script>
   <script src="assets/webamp/webamp.bundle.min.js"></script>
   <script>
