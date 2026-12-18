@@ -15,21 +15,28 @@
       --muted: #8ca3ac;
       --progress: 12%;
     }
-    html { background: var(--bg); }
+    html { background: var(--bg); overflow-x: hidden; }
     body {
       margin: 0;
-      padding: 10px 5px 0;
       min-height: 100vh;
-      box-sizing: border-box;
-      display: grid;
-      grid-template-rows: 1fr auto;
-      justify-items: center;
       background-color: var(--bg);
       background-image: linear-gradient(to bottom, var(--bar), var(--bg) var(--fade));
       background-repeat: no-repeat;
       color: var(--ink);
       font: 13px/1.231 arial, helvetica, clean, sans-serif;
       text-align: center;
+    }
+    #page {
+      min-height: 100vh;
+      box-sizing: border-box;
+      padding: 10px 5px 0;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      justify-items: center;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    body.about-open #page {
+      transform: translateX(-100%);
     }
     #doc {
       width: 100%;
@@ -211,38 +218,169 @@
       .runner { height: 96px; }
       .progress { height: 14px; }
     }
+    .about-link {
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    .about-link:hover,
+    .about-link:focus-visible {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+    #about-page {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      box-sizing: border-box;
+      padding: 16px 10px 40px;
+      overflow-y: auto;
+      background-color: var(--bg);
+      background-image: linear-gradient(to bottom, var(--bar), var(--bg) var(--fade));
+      background-repeat: no-repeat;
+      transform: translateX(100%);
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+    body.about-open #about-page {
+      transform: translateX(0);
+      pointer-events: auto;
+    }
+    .about-inner {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+    .about-top {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 12px;
+    }
+    .about-close {
+      padding: 0.35em 0.8em;
+      border: 1px solid var(--ink);
+      background: var(--bar);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .about-close:hover,
+    .about-close:focus-visible {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .about-title {
+      margin: 0 0 14px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: clamp(20px, 5vw, 30px);
+      font-weight: bold;
+      line-height: 1.1;
+      color: var(--ink);
+      text-align: center;
+    }
+    .profiles {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      text-align: left;
+    }
+    .profile-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+      line-height: 140%;
+    }
+    .profile-body p {
+      margin: 0;
+    }
+    .profile-avatar {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1;
+      user-select: none;
+    }
+    @media (max-width: 560px) {
+      .profiles { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #page,
+      #about-page { transition-duration: 0.01ms; }
+    }
   </style>
 </head>
 <body>
-  <div id="doc">
-    <div id="hd">
-      <h1>welcome to custom.fish <img src="assets/fish.png" alt="" class="icon"></h1>
+  <div id="page">
+    <div id="doc">
+      <div id="hd">
+        <h1>welcome to custom.fish <img src="assets/fish.png" alt="" class="icon"></h1>
+      </div>
+
+      <div id="bd">
+        <div class="box-outer top-box">
+          <div class="box-inner">
+            <div class="boxbar">
+              <h2 id="tagline"><span id="tagline-text"></span><span id="tagline-dots" aria-hidden="true"></span></h2>
+            </div>
+            <div class="boxcontent">
+              <img src="assets/usagi-run.gif" alt="Chibi Usagi girl running" class="runner">
+              <div class="progress-label" aria-hidden="true">12% - Loading</div>
+              <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
+            </div>
+          </div>
+        </div>
+        <div id="webamp-container" class="webamp-container"></div>
+      </div>
     </div>
 
-    <div id="bd">
-      <div class="box-outer top-box">
-        <div class="box-inner">
-          <div class="boxbar">
-            <h2 id="tagline"><span id="tagline-text"></span><span id="tagline-dots" aria-hidden="true"></span></h2>
+    <footer id="copyright">
+      <button type="button" id="about-open" class="about-link">by benny &amp; ren :3</button>
+      <div class="footer-row">
+        <span>🄯 2026 custom.fish — all rights reversed</span>
+        <span class="hit-counter" aria-label="visitor count"><span>visitors</span><span id="hit-count">------</span></span>
+      </div>
+    </footer>
+  </div>
+
+  <section id="about-page" aria-hidden="true" inert aria-labelledby="about-title">
+    <div class="about-inner">
+      <div class="about-top">
+        <button type="button" id="about-close" class="about-close">← exit</button>
+      </div>
+      <h2 id="about-title" class="about-title">about</h2>
+      <div class="profiles">
+        <div class="box-outer profile">
+          <div class="box-inner">
+            <div class="boxbar"><h2>benny</h2></div>
+            <div class="boxcontent profile-body">
+              <div class="profile-avatar" aria-hidden="true">b</div>
+              <p>placeholder bio — this is where benny's profile copy will go.</p>
+            </div>
           </div>
-          <div class="boxcontent">
-            <img src="assets/usagi-run.gif" alt="Chibi Usagi girl running" class="runner">
-            <div class="progress-label" aria-hidden="true">12% - Loading</div>
-            <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
+        </div>
+        <div class="box-outer profile">
+          <div class="box-inner">
+            <div class="boxbar"><h2>ren</h2></div>
+            <div class="boxcontent profile-body">
+              <div class="profile-avatar" aria-hidden="true">r</div>
+              <p>placeholder bio — this is where ren's profile copy will go.</p>
+            </div>
           </div>
         </div>
       </div>
-      <div id="webamp-container" class="webamp-container"></div>
     </div>
-  </div>
-
-  <footer id="copyright">
-    <div>by benny &amp; ren :3</div>
-    <div class="footer-row">
-      <span>🄯 2026 custom.fish — all rights reversed</span>
-      <span class="hit-counter" aria-label="visitor count"><span>visitors</span><span id="hit-count">------</span></span>
-    </div>
-  </footer>
+  </section>
 
   <script>
     const taglines = [
@@ -543,6 +681,36 @@
           hitCount.textContent = "------";
         });
     }
+  </script>
+  <script>
+    const aboutPage = document.getElementById("about-page");
+    const aboutOpen = document.getElementById("about-open");
+    const aboutClose = document.getElementById("about-close");
+    const page = document.getElementById("page");
+
+    function openAbout() {
+      document.body.classList.add("about-open");
+      page.inert = true;
+      aboutPage.inert = false;
+      aboutPage.setAttribute("aria-hidden", "false");
+      aboutClose.focus({ preventScroll: true });
+    }
+
+    function closeAbout() {
+      document.body.classList.remove("about-open");
+      page.inert = false;
+      aboutPage.inert = true;
+      aboutPage.setAttribute("aria-hidden", "true");
+      aboutOpen.focus({ preventScroll: true });
+    }
+
+    aboutOpen.addEventListener("click", openAbout);
+    aboutClose.addEventListener("click", closeAbout);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && document.body.classList.contains("about-open")) {
+        closeAbout();
+      }
+    });
   </script>
   <script src="assets/webamp/webamp.bundle.min.js"></script>
   <script>
