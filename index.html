@@ -13,6 +13,7 @@
       --box-ink: #000000;
       --fade: 50%;
       --muted: #8ca3ac;
+      --progress: 8%;
     }
     html { background: var(--bg); }
     body {
@@ -110,6 +111,31 @@
       max-width: 100%;
       margin: 16px auto;
     }
+    .progress {
+      width: 100%;
+      height: 18px;
+      margin: 0 auto 8px;
+      box-sizing: border-box;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: var(--progress);
+      height: 100%;
+      min-width: 2px;
+      background-color: var(--bar);
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.55) 0 6px,
+        rgba(255, 255, 255, 0) 6px 12px
+      );
+      animation: progress-stripes 1s linear infinite;
+    }
+    @keyframes progress-stripes {
+      from { background-position: 0 0; }
+      to { background-position: 16.97px 0; }
+    }
     .webamp-container {
       position: relative;
       width: 100%;
@@ -146,6 +172,7 @@
     }
     @media (max-width: 480px) {
       .runner { height: 96px; }
+      .progress { height: 14px; }
     }
   </style>
 </head>
@@ -163,6 +190,7 @@
           </div>
           <div class="boxcontent">
             <img src="assets/usagi-run.gif" alt="Chibi Usagi girl running" class="runner">
+            <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
           </div>
         </div>
       </div>
