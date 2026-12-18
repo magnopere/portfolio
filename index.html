@@ -115,6 +115,10 @@
       width: 100%;
       height: 380px;
     }
+    .webamp-container #playlist-resize-target,
+    .webamp-container #gen-resize-target {
+      pointer-events: none;
+    }
     #copyright {
       padding: 8px 8px 10px;
       text-align: center;
@@ -205,6 +209,17 @@
   </script>
   <script src="assets/webamp/webamp.bundle.min.js"></script>
   <script>
+    const webampContainer = document.getElementById("webamp-container");
+    const blockWebampDrag = (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.classList.contains("draggable")) {
+        event.stopPropagation();
+        event.preventDefault();
+      }
+    };
+    webampContainer.addEventListener("mousedown", blockWebampDrag, true);
+    webampContainer.addEventListener("touchstart", blockWebampDrag, { capture: true, passive: false });
+
     new Webamp({
       initialTracks: [
         {
@@ -216,7 +231,7 @@
           metaData: { artist: "placeholder", title: "placeholder 2" }
         }
       ]
-    }).renderInto(document.getElementById("webamp-container"));
+    }).renderInto(webampContainer);
   </script>
 </body>
 </html>
