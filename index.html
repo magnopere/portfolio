@@ -7,19 +7,69 @@
   <style>
     html, body { height: 100%; margin: 0; }
     body {
-      display: grid;
-      place-items: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
       background: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
     }
-    img {
-      max-width: min(80vw, 80vh, 480px);
-      max-height: 80vh;
-      width: auto;
-      height: auto;
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 6vw, 3rem);
+      font-weight: bold;
+      color: #000000;
+    }
+    #tagline {
+      margin: 0;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: normal;
+      color: #333333;
     }
   </style>
 </head>
 <body>
-  <img src="assets/img/pikachu.png" alt="Pikachu">
+  <h1>welcome to custom.fish</h1>
+  <p id="tagline"></p>
+  <script>
+    const taglines = [
+      "Reticulating splines",
+      "Calibrating imaginary compasses",
+      "Rebalancing the orthotropic continuum",
+      "Normalizing parabolic constants",
+      "Compiling abstract heuristics",
+      "Rasterizing subatomic polygons",
+      "Synchronizing astro-temporal buffers",
+      "Defragmenting holographic matrices",
+      "Triangulating non-Euclidean shrubbery",
+      "Indexing the noospheric array",
+      "Fine-tuning stochastic harmonics",
+      "Buffer-flushing the tachyon cache",
+      "Encrypting the petrichor protocol",
+      "Propagating recursive doodles",
+      "Exciting dormant quasiparticles",
+      "Deploying napkin theory at scale",
+      "Aligning imaginary vectors",
+      "Sampling the ambient theta field",
+      "Recalibrating the caloric manifold",
+      "Garbage-collecting the void",
+      "Resolving Schrödinger's constants",
+      "Throttling imaginary throughput",
+      "Initializing recursive subroutines",
+      "Atomizing the holomorphic spectrum",
+      "Optimizing quantum lattice foam",
+      "Spinning up ephemeral ontologies",
+      "Folding the fourth spatial dimension",
+      "Renormalizing the soft-body mesh",
+      "Petitioning the local entropy broker",
+      "Reconstituting latent memetic payloads",
+      "Rendering the unrenderable",
+      "Booting the load-bearing metaphor"
+    ];
+    document.getElementById("tagline").textContent =
+      taglines[Math.floor(Math.random() * taglines.length)];
+  </script>
 </body>
 </html>
