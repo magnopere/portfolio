@@ -488,7 +488,15 @@
       dots = (dots + 1) % 4;
       taglineDots.textContent = ".".repeat(dots);
     }, 400);
-    setInterval(cycleTagline, 6000);
+
+    const scheduleTagline = () => {
+      const delay = 5000 + Math.random() * 5000;
+      setTimeout(() => {
+        cycleTagline();
+        scheduleTagline();
+      }, delay);
+    };
+    scheduleTagline();
 
     const progressLabel = document.querySelector(".progress-label");
     if (progressLabel) {
