@@ -68,8 +68,14 @@
       "Rendering the unrenderable",
       "Booting the load-bearing metaphor"
     ];
-    document.getElementById("tagline").textContent =
-      taglines[Math.floor(Math.random() * taglines.length)];
+    const tagline = taglines[Math.floor(Math.random() * taglines.length)];
+    const taglineEl = document.getElementById("tagline");
+    let dots = 0;
+    taglineEl.textContent = tagline;
+    setInterval(() => {
+      dots = (dots + 1) % 4;
+      taglineEl.textContent = tagline + ".".repeat(dots);
+    }, 400);
   </script>
 </body>
 </html>
