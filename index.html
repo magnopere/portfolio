@@ -8,37 +8,35 @@
     html { background: #ffe; }
     body {
       margin: 0;
-      padding: 0 5px;
+      padding: 10px 5px;
+      min-height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       background: #ffe url("assets/fade.png") top center repeat-x;
       color: #800;
       font: 13px/1.231 arial, helvetica, clean, sans-serif;
       text-align: center;
     }
     #doc {
-      margin: auto;
+      width: 100%;
+      max-width: 750px;
+      box-sizing: border-box;
       text-align: left;
-      width: 57.69em;
-      min-width: 750px;
     }
-    #hd { margin-bottom: 0; }
-    #logo {
-      margin: 0 auto;
-      height: 120px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    #hd {
+      margin-bottom: 10px;
+      text-align: center;
     }
-    #logo a {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
+    #hd h1 {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: clamp(22px, 6vw, 38px);
+      font-weight: bold;
+      line-height: 1.1;
       color: #800;
-    }
-    #logo svg { width: 46px; height: 46px; }
-    #logo .word {
-      font: bold 38px Tahoma, Arial, sans-serif;
-      line-height: 1;
     }
     .box-outer {
       border: 1px solid #800;
@@ -50,76 +48,57 @@
       background: #fca;
       color: #800;
       padding-left: .5em;
+      padding-right: .5em;
       line-height: 2em;
-      text-align: center;
-    }
-    .boxbar h2 {
-      margin: 0;
-      padding: 0;
-      font-size: 131%;
-      font-weight: bold;
-    }
-    .boxcontent {
-      padding: .5em;
-      padding-top: .25em;
-      padding-bottom: .5em;
-      line-height: 130%;
-      color: #000;
       text-align: center;
     }
     #tagline {
       margin: 0;
-      font-size: 13px;
-      font-weight: normal;
-      color: #800;
+      padding: 0;
       position: relative;
       display: inline-block;
       white-space: nowrap;
+      font-weight: bold;
+      font-size: clamp(13px, 3.4vw, 17px);
+      line-height: 2em;
+      color: #800;
     }
     #tagline-dots {
       position: absolute;
       left: 100%;
       top: 0;
     }
+    .boxcontent {
+      padding: .5em;
+      line-height: 130%;
+      color: #000;
+      text-align: center;
+    }
     .runner {
       display: block;
       height: 120px;
       width: auto;
-      margin: 10px auto 0;
+      max-width: 100%;
+      margin: 16px auto;
     }
     @media (max-width: 480px) {
-      #doc { width: auto; min-width: 0; }
-      #logo .word { font-size: 30px; }
-      #logo svg { width: 38px; height: 38px; }
+      .runner { height: 96px; }
     }
   </style>
 </head>
 <body>
   <div id="doc">
     <div id="hd">
-      <div id="logo">
-        <a href="/" title="Home">
-          <svg viewBox="0 0 64 64" aria-hidden="true">
-            <g transform="translate(32 32)" fill="#2f9e44" stroke="#0b6b1c" stroke-width="2" stroke-linejoin="round">
-              <path id="leaf" d="M0 0 C -2 -8 -15 -9 -15 -20 C -15 -27 -8 -30 -4 -25 C -2 -22 0 -20 0 -17 C 0 -20 2 -22 4 -25 C 8 -30 15 -27 15 -20 C 15 -9 2 -8 0 0 Z"/>
-              <use href="#leaf" transform="rotate(90)"/>
-              <use href="#leaf" transform="rotate(180)"/>
-              <use href="#leaf" transform="rotate(270)"/>
-            </g>
-          </svg>
-          <span class="word">custom.fish</span>
-        </a>
-      </div>
+      <h1>welcome to custom.fish</h1>
     </div>
 
     <div id="bd">
       <div class="box-outer top-box">
         <div class="box-inner">
           <div class="boxbar">
-            <h2>welcome to custom.fish</h2>
+            <h2 id="tagline"><span id="tagline-text"></span><span id="tagline-dots" aria-hidden="true"></span></h2>
           </div>
           <div class="boxcontent">
-            <p id="tagline"><span id="tagline-text"></span><span id="tagline-dots" aria-hidden="true"></span></p>
             <img src="assets/usagi-run.gif" alt="Chibi Usagi girl running" class="runner">
           </div>
         </div>
