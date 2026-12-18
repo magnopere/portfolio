@@ -376,7 +376,25 @@
         }
       ]
     });
-    webamp.renderInto(webampContainer).then(() => webamp.setVolume(60));
+    webamp.renderInto(webampContainer).then(() => {
+      webamp.setVolume(60);
+
+      const autoplayEvents = ["click", "keydown", "touchend"];
+      const startPlayback = (event) => {
+        const target = event.target;
+        if (target instanceof Element && target.closest(".webamp-container") &&
+            webamp.getPlayerMediaStatus() !== "PLAYING") {
+          return;
+        }
+        if (webamp.getPlayerMediaStatus() !== "PLAYING") webamp.play();
+        autoplayEvents.forEach((type) =>
+          document.removeEventListener(type, startPlayback, true)
+        );
+      };
+      autoplayEvents.forEach((type) =>
+        document.addEventListener(type, startPlayback, true)
+      );
+    });
   </script>
 </body>
 </html>
