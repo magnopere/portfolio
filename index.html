@@ -145,11 +145,15 @@
       from { background-position: 0 0; }
       to { background-position: 17px 0; }
     }
+    .player-area {
+      position: relative;
+      padding-top: 12px;
+    }
     .webamp-container {
       position: relative;
       width: 100%;
       height: 330px;
-      margin: 12px auto 0;
+      margin: 0 auto;
     }
     .webamp-container #close,
     .webamp-container #minimize,
@@ -173,11 +177,82 @@
     .webamp-container #gen-resize-target {
       pointer-events: none;
     }
+    .extras {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      right: 0;
+      height: 330px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 75px;
+      box-sizing: border-box;
+      pointer-events: none;
+    }
+    .button-col {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      pointer-events: auto;
+    }
+    .button-col a {
+      display: block;
+      line-height: 0;
+    }
+    .button-col img {
+      display: block;
+      width: 88px;
+      height: 31px;
+      image-rendering: pixelated;
+    }
+    .button-col a:hover img,
+    .button-col a:focus-visible img {
+      outline: 1px solid var(--ink);
+      outline-offset: 1px;
+    }
+    .hit-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    #hit-count {
+      padding: 2px 6px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bar);
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
     #copyright {
-      padding: 8px 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding: 6px 8px 8px;
       text-align: center;
       font-size: 11px;
       color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      .extras {
+        position: static;
+        height: auto;
+        margin: 10px auto 0;
+        padding: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        pointer-events: auto;
+      }
+      .button-col {
+        display: contents;
+      }
     }
     @media (max-width: 480px) {
       .runner { height: 96px; }
@@ -204,11 +279,32 @@
           </div>
         </div>
       </div>
-      <div id="webamp-container" class="webamp-container"></div>
+      <div class="player-area">
+        <div id="webamp-container" class="webamp-container"></div>
+        <div class="extras">
+          <div class="button-col" aria-label="Playlist artists on SoundCloud">
+            <a href="./" title="custom.fish"><img src="assets/buttons/custom-fish.png" width="88" height="31" alt="custom.fish"></a>
+            <a href="https://soundcloud.com/cvmplaint" target="_blank" rel="noopener noreferrer" title="Cvmpliant on SoundCloud"><img src="assets/buttons/cvmpliant.png" width="88" height="31" alt="Cvmpliant"></a>
+            <a href="https://soundcloud.com/philichordiamusic" target="_blank" rel="noopener noreferrer" title="Philichordia on SoundCloud"><img src="assets/buttons/philichordia.png" width="88" height="31" alt="Philichordia"></a>
+            <a href="https://soundcloud.com/benny_dryl" target="_blank" rel="noopener noreferrer" title="benny dryl on SoundCloud"><img src="assets/buttons/benny-dryl.png" width="88" height="31" alt="benny dryl"></a>
+            <a href="https://soundcloud.com/akashi-junko" target="_blank" rel="noopener noreferrer" title="𝒿𝓊𝓃𝓀𝑜 on SoundCloud"><img src="assets/buttons/junkore.png" width="88" height="31" alt="junkore"></a>
+          </div>
+          <div class="button-col" aria-label="Playlist artists on SoundCloud">
+            <a href="https://soundcloud.com/flash-memory" target="_blank" rel="noopener noreferrer" title="Flash Memory on SoundCloud"><img src="assets/buttons/flash-memory.png" width="88" height="31" alt="Flash Memory"></a>
+            <a href="https://soundcloud.com/ninshoki" target="_blank" rel="noopener noreferrer" title="Shokii on SoundCloud"><img src="assets/buttons/shokii.png" width="88" height="31" alt="Shokii"></a>
+            <a href="https://soundcloud.com/4evrx" target="_blank" rel="noopener noreferrer" title="4evrx on SoundCloud"><img src="assets/buttons/4evrx.png" width="88" height="31" alt="4evrx"></a>
+            <a href="https://soundcloud.com/crunchy_munchy" target="_blank" rel="noopener noreferrer" title="crunchycore on SoundCloud"><img src="assets/buttons/crunchycore.png" width="88" height="31" alt="crunchycore"></a>
+            <a href="https://soundcloud.com/vvdxsounds" target="_blank" rel="noopener noreferrer" title="vervid! / VNITE Project on SoundCloud"><img src="assets/buttons/vervid.png" width="88" height="31" alt="vervid!"></a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <footer id="copyright">🄯 2026 custom.fish — all rights reversed</footer>
+  <footer id="copyright">
+    <span>🄯 2026 custom.fish — all rights reversed</span>
+    <span class="hit-counter" aria-label="visitor count"><span>visitors</span><span id="hit-count">------</span></span>
+  </footer>
 
   <script>
     const taglines = [
@@ -274,6 +370,22 @@
         .getPropertyValue("--progress")
         .trim();
       if (progressValue) progressLabel.textContent = `${progressValue} - Loading`;
+    }
+
+    const hitCount = document.getElementById("hit-count");
+    if (hitCount) {
+      fetch("https://abacus.jasoncameron.dev/hit/customfish/homepage")
+        .then((response) => {
+          if (!response.ok) throw new Error("hit counter unavailable");
+          return response.json();
+        })
+        .then((data) => {
+          const count = Number(data.value);
+          if (Number.isFinite(count)) hitCount.textContent = String(count).padStart(6, "0");
+        })
+        .catch(() => {
+          hitCount.textContent = "------";
+        });
     }
   </script>
   <script src="assets/webamp/webamp.bundle.min.js"></script>
