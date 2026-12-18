@@ -113,7 +113,25 @@
     .webamp-container {
       position: relative;
       width: 100%;
-      height: 380px;
+      height: 250px;
+    }
+    .webamp-container #close,
+    .webamp-container #minimize,
+    .webamp-container #shade,
+    .webamp-container #option,
+    .webamp-container #playlist-button,
+    .webamp-container #equalizer-button,
+    .webamp-container #eject,
+    .webamp-container #about,
+    .webamp-container #playlist-close-button,
+    .webamp-container #playlist-shade-button,
+    .webamp-container #playlist-add-menu,
+    .webamp-container #playlist-remove-menu,
+    .webamp-container #playlist-selection-menu,
+    .webamp-container #playlist-misc-menu,
+    .webamp-container #playlist-list-menu,
+    .webamp-container .playlist-eject-button {
+      display: none !important;
     }
     .webamp-container #playlist-resize-target,
     .webamp-container #gen-resize-target {
@@ -219,8 +237,28 @@
     };
     webampContainer.addEventListener("mousedown", blockWebampDrag, true);
     webampContainer.addEventListener("touchstart", blockWebampDrag, { capture: true, passive: false });
+    webampContainer.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    ["dragenter", "dragover", "drop"].forEach((type) => {
+      webampContainer.addEventListener(type, (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+      }, true);
+    });
 
     new Webamp({
+      initialSkin: { url: "assets/skins/wataame-i.wsz" },
+      windowLayout: {
+        main: { position: { top: 0, left: 0 }, shadeMode: false, closed: false },
+        playlist: { position: { top: 116, left: 0 }, shadeMode: false, closed: false }
+      },
+      enableHotkeys: false,
+      filePickers: [],
+      handleAddUrlEvent: () => null,
+      handleLoadListEvent: () => null,
+      handleSaveListEvent: () => null,
       initialTracks: [
         {
           url: "assets/music/placeholder-1.mp3",
