@@ -272,19 +272,24 @@
       background: var(--ink);
       color: var(--bg);
     }
-    .about-title {
-      margin: 0 0 14px;
-      font-family: Tahoma, Arial, sans-serif;
-      font-size: clamp(20px, 5vw, 30px);
-      font-weight: bold;
-      line-height: 1.1;
-      color: var(--ink);
-      text-align: center;
-    }
     .profiles {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      padding: 0.75em 0.25em;
+      text-align: left;
+    }
+    .profile {
+      padding: 0 12px;
+    }
+    .profile + .profile {
+      border-left: 1px solid var(--bar);
+    }
+    .profile-name {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.2;
+      color: var(--box-ink);
       text-align: left;
     }
     .profile-body {
@@ -313,6 +318,12 @@
     }
     @media (max-width: 560px) {
       .profiles { grid-template-columns: 1fr; }
+      .profile + .profile {
+        border-left: 0;
+        border-top: 1px solid var(--bar);
+        margin-top: 10px;
+        padding-top: 10px;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       #page,
@@ -358,23 +369,23 @@
       <div class="about-top">
         <button type="button" id="about-close" class="about-close">← exit</button>
       </div>
-      <h2 id="about-title" class="about-title">about</h2>
-      <div class="profiles">
-        <div class="box-outer profile">
-          <div class="box-inner">
-            <div class="boxbar"><h2>benny</h2></div>
-            <div class="boxcontent profile-body">
-              <div class="profile-avatar" aria-hidden="true">b</div>
-              <p>placeholder bio — this is where benny's profile copy will go.</p>
+      <div class="box-outer">
+        <div class="box-inner">
+          <div class="boxbar"><h2 id="about-title">about</h2></div>
+          <div class="boxcontent profiles">
+            <div class="profile">
+              <div class="profile-name">benny</div>
+              <div class="profile-body">
+                <div class="profile-avatar" aria-hidden="true">b</div>
+                <p>placeholder bio — this is where benny's profile copy will go.</p>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="box-outer profile">
-          <div class="box-inner">
-            <div class="boxbar"><h2>ren</h2></div>
-            <div class="boxcontent profile-body">
-              <div class="profile-avatar" aria-hidden="true">r</div>
-              <p>placeholder bio — this is where ren's profile copy will go.</p>
+            <div class="profile">
+              <div class="profile-name">ren</div>
+              <div class="profile-body">
+                <div class="profile-avatar" aria-hidden="true">r</div>
+                <p>placeholder bio — this is where ren's profile copy will go.</p>
+              </div>
             </div>
           </div>
         </div>
