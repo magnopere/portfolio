@@ -27,12 +27,20 @@
       font-size: clamp(1rem, 2.5vw, 1.25rem);
       font-weight: normal;
       color: #333333;
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+    }
+    #tagline-dots {
+      position: absolute;
+      left: 100%;
+      top: 0;
     }
   </style>
 </head>
 <body>
   <h1>welcome to custom.fish</h1>
-  <p id="tagline"></p>
+  <p id="tagline"><span id="tagline-text"></span><span id="tagline-dots" aria-hidden="true"></span></p>
   <script>
     const taglines = [
       "Reticulating splines",
@@ -69,12 +77,13 @@
       "Booting the load-bearing metaphor"
     ];
     const tagline = taglines[Math.floor(Math.random() * taglines.length)];
-    const taglineEl = document.getElementById("tagline");
+    const taglineText = document.getElementById("tagline-text");
+    const taglineDots = document.getElementById("tagline-dots");
     let dots = 0;
-    taglineEl.textContent = tagline;
+    taglineText.textContent = tagline;
     setInterval(() => {
       dots = (dots + 1) % 4;
-      taglineEl.textContent = tagline + ".".repeat(dots);
+      taglineDots.textContent = ".".repeat(dots);
     }, 400);
   </script>
 </body>
