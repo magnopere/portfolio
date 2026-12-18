@@ -11,6 +11,7 @@
       --bar: #8fe4f4;
       --box: #ffffff;
       --box-ink: #000000;
+      --fade: 50%;
     }
     html { background: var(--bg); }
     body {
@@ -22,7 +23,9 @@
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      background: var(--bg) url("assets/fade.png") top center repeat-x;
+      background-color: var(--bg);
+      background-image: linear-gradient(to bottom, var(--bar), var(--bg) var(--fade));
+      background-repeat: no-repeat;
       color: var(--ink);
       font: 13px/1.231 arial, helvetica, clean, sans-serif;
       text-align: center;
