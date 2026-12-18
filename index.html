@@ -173,6 +173,22 @@
     .webamp-container #gen-resize-target {
       pointer-events: none;
     }
+    #unmute-prompt {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      margin: 8px auto 0;
+      padding: 5px 12px;
+      border: 1px solid var(--ink);
+      background: var(--bar);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    #unmute-prompt[hidden] {
+      display: none;
+    }
     #copyright {
       padding: 8px 8px 10px;
       text-align: center;
@@ -205,6 +221,7 @@
         </div>
       </div>
       <div id="webamp-container" class="webamp-container"></div>
+      <button id="unmute-prompt" type="button" hidden>click to unmute</button>
     </div>
   </div>
 
@@ -379,20 +396,22 @@
     webamp.renderInto(webampContainer).then(() => {
       webamp.setVolume(60);
 
-      const autoplayEvents = ["click", "keydown", "touchend"];
-      const startPlayback = (event) => {
-        const target = event.target;
-        if (target instanceof Element && target.closest(".webamp-container") &&
-            webamp.getPlayerMediaStatus() !== "PLAYING") {
-          return;
-        }
-        if (webamp.getPlayerMediaStatus() !== "PLAYING") webamp.play();
-        autoplayEvents.forEach((type) =>
-          document.removeEventListener(type, startPlayback, true)
+      const audio = webamp.media && webamp.media._source && webamp.media._source._audio;
+      if (audio) audio.muted = true;
+      webamp.play();
+
+      const unmutePrompt = document.getElementById("unmute-prompt");
+      if (unmutePrompt) unmutePrompt.hidden = false;
+
+      const unmute = () => {
+        if (audio) audio.muted = false;
+        if (unmutePrompt) unmutePrompt.hidden = true;
+        ["click", "keydown", "touchend"].forEach((type) =>
+          document.removeEventListener(type, unmute, true)
         );
       };
-      autoplayEvents.forEach((type) =>
-        document.addEventListener(type, startPlayback, true)
+      ["click", "keydown", "touchend"].forEach((type) =>
+        document.addEventListener(type, unmute, true)
       );
     });
   </script>
