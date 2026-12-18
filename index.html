@@ -262,7 +262,7 @@
     window.addEventListener("touchend", endPlaylistMove, true);
     window.addEventListener("touchcancel", endPlaylistMove, true);
 
-    new Webamp({
+    const webamp = new Webamp({
       initialSkin: { url: "assets/skins/mac-osx-aqua-1.5.wsz" },
       windowLayout: {
         main: { position: { top: 0, left: 0 }, shadeMode: false, closed: false },
@@ -311,7 +311,8 @@
           metaData: { artist: "vervid! / VNITE Project", title: "don't believe in delusions" }
         }
       ]
-    }).renderInto(webampContainer);
+    });
+    webamp.renderInto(webampContainer).then(() => webamp.setVolume(60));
   </script>
 </body>
 </html>
