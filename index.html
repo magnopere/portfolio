@@ -114,6 +114,7 @@
       position: relative;
       width: 100%;
       height: 250px;
+      margin: 12px auto 0;
     }
     .webamp-container #close,
     .webamp-container #minimize,
@@ -165,16 +166,7 @@
           </div>
         </div>
       </div>
-      <div class="box-outer top-box">
-        <div class="box-inner">
-          <div class="boxbar">
-            <h2>music</h2>
-          </div>
-          <div class="boxcontent">
-            <div id="webamp-container" class="webamp-container"></div>
-          </div>
-        </div>
-      </div>
+      <div id="webamp-container" class="webamp-container"></div>
     </div>
   </div>
 
@@ -249,7 +241,7 @@
     });
 
     new Webamp({
-      initialSkin: { url: "assets/skins/wataame-i.wsz" },
+      initialSkin: { url: "assets/skins/mac-osx-aqua-1.5.wsz" },
       windowLayout: {
         main: { position: { top: 0, left: 0 }, shadeMode: false, closed: false },
         playlist: { position: { top: 116, left: 0 }, shadeMode: false, closed: false }
