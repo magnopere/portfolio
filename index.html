@@ -17,13 +17,12 @@
     html { background: var(--bg); }
     body {
       margin: 0;
-      padding: 10px 5px;
+      padding: 10px 5px 0;
       min-height: 100vh;
       box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      justify-items: center;
       background-color: var(--bg);
       background-image: linear-gradient(to bottom, var(--bar), var(--bg) var(--fade));
       background-repeat: no-repeat;
@@ -36,6 +35,8 @@
       max-width: 750px;
       box-sizing: border-box;
       text-align: left;
+      align-self: center;
+      justify-self: center;
     }
     #hd {
       margin-bottom: 10px;
@@ -72,6 +73,14 @@
       line-height: 2em;
       text-align: center;
     }
+    .boxbar h2 {
+      margin: 0;
+      padding: 0;
+      font-weight: bold;
+      font-size: clamp(13px, 3.4vw, 17px);
+      line-height: 2em;
+      color: var(--ink);
+    }
     #tagline {
       margin: 0;
       padding: 0;
@@ -101,12 +110,13 @@
       max-width: 100%;
       margin: 16px auto;
     }
+    .webamp-container {
+      position: relative;
+      width: 100%;
+      height: 380px;
+    }
     #copyright {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 8px;
-      padding: 0 8px;
+      padding: 8px 8px 10px;
       text-align: center;
       font-size: 11px;
       color: var(--muted);
@@ -130,6 +140,16 @@
           </div>
           <div class="boxcontent">
             <img src="assets/usagi-run.gif" alt="Chibi Usagi girl running" class="runner">
+          </div>
+        </div>
+      </div>
+      <div class="box-outer top-box">
+        <div class="box-inner">
+          <div class="boxbar">
+            <h2>music</h2>
+          </div>
+          <div class="boxcontent">
+            <div id="webamp-container" class="webamp-container"></div>
           </div>
         </div>
       </div>
@@ -182,6 +202,21 @@
       dots = (dots + 1) % 4;
       taglineDots.textContent = ".".repeat(dots);
     }, 400);
+  </script>
+  <script src="assets/webamp/webamp.bundle.min.js"></script>
+  <script>
+    new Webamp({
+      initialTracks: [
+        {
+          url: "assets/music/placeholder-1.mp3",
+          metaData: { artist: "placeholder", title: "placeholder 1" }
+        },
+        {
+          url: "assets/music/placeholder-2.mp3",
+          metaData: { artist: "placeholder", title: "placeholder 2" }
+        }
+      ]
+    }).renderInto(document.getElementById("webamp-container"));
   </script>
 </body>
 </html>
