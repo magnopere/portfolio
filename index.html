@@ -240,6 +240,28 @@
       }, true);
     });
 
+    let suppressPlaylistMove = false;
+    const isTrackCell = (event) =>
+      event.target instanceof Element && event.target.closest(".track-cell");
+    webampContainer.addEventListener("mousedown", (event) => {
+      if (isTrackCell(event)) suppressPlaylistMove = true;
+    }, true);
+    webampContainer.addEventListener("touchstart", (event) => {
+      if (isTrackCell(event)) suppressPlaylistMove = true;
+    }, { capture: true, passive: true });
+    const stopPlaylistMove = (event) => {
+      if (suppressPlaylistMove) {
+        event.stopImmediatePropagation();
+        event.preventDefault();
+      }
+    };
+    window.addEventListener("mousemove", stopPlaylistMove, { capture: true, passive: false });
+    window.addEventListener("touchmove", stopPlaylistMove, { capture: true, passive: false });
+    const endPlaylistMove = () => { suppressPlaylistMove = false; };
+    window.addEventListener("mouseup", endPlaylistMove, true);
+    window.addEventListener("touchend", endPlaylistMove, true);
+    window.addEventListener("touchcancel", endPlaylistMove, true);
+
     new Webamp({
       initialSkin: { url: "assets/skins/mac-osx-aqua-1.5.wsz" },
       windowLayout: {
@@ -283,6 +305,10 @@
         {
           url: "assets/music/crunchycore-luxurious-breaks.mp3",
           metaData: { artist: "crunchycore", title: "Luxurious Breaks" }
+        },
+        {
+          url: "assets/music/vervid-dont-believe-in-delusions.mp3",
+          metaData: { artist: "vervid! / VNITE Project", title: "don't believe in delusions" }
         }
       ]
     }).renderInto(webampContainer);
