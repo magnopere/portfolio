@@ -207,15 +207,28 @@
       "Rendering the unrenderable",
       "Booting the load-bearing metaphor"
     ];
-    const tagline = taglines[Math.floor(Math.random() * taglines.length)];
     const taglineText = document.getElementById("tagline-text");
     const taglineDots = document.getElementById("tagline-dots");
     let dots = 0;
+    let tagline = taglines[Math.floor(Math.random() * taglines.length)];
     taglineText.textContent = tagline;
+
+    const cycleTagline = () => {
+      let next;
+      do {
+        next = taglines[Math.floor(Math.random() * taglines.length)];
+      } while (taglines.length > 1 && next === tagline);
+      tagline = next;
+      taglineText.textContent = tagline;
+      dots = 0;
+      taglineDots.textContent = "";
+    };
+
     setInterval(() => {
       dots = (dots + 1) % 4;
       taglineDots.textContent = ".".repeat(dots);
     }, 400);
+    setInterval(cycleTagline, 6000);
   </script>
   <script src="assets/webamp/webamp.bundle.min.js"></script>
   <script>
