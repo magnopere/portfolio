@@ -154,6 +154,28 @@
       from { background-position: 0 0; }
       to { background-position: 17px 0; }
     }
+    .link-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin: 0 auto;
+    }
+    .link-badges a {
+      display: block;
+      line-height: 0;
+    }
+    .link-badges img {
+      display: block;
+      width: 88px;
+      height: 31px;
+      image-rendering: pixelated;
+    }
+    .link-badges a:hover img,
+    .link-badges a:focus-visible img {
+      outline: 1px solid var(--ink);
+      outline-offset: 1px;
+    }
     .webamp-container {
       position: relative;
       width: 100%;
@@ -365,6 +387,9 @@
               <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
             </div>
           </div>
+        </div>
+        <div class="link-badges">
+          <a href="https://soundcloud.com/benny_dryl" target="_blank" rel="noopener noreferrer" title="benny dryl on SoundCloud"><img src="assets/buttons/benny-dryl-soundcloud.png" width="88" height="31" alt="benny dryl on SoundCloud"></a>
         </div>
         <div id="webamp-container" class="webamp-container"></div>
       </div>
