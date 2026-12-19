@@ -185,6 +185,9 @@ body {
   color: var(--muted);
   text-align: left;
 }
+.post-author {
+  margin-left: 0.75em;
+}
 .back-link {
   display: inline-block;
   margin-top: 2px;
