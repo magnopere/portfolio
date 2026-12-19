@@ -4,90 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>custom.fish</title>
+  <link rel="stylesheet" href="assets/site.css">
   <style>
-    :root {
-      --bg: #fff2f9;
-      --ink: #00424e;
-      --bar: #8fe4f4;
-      --box: #ffffff;
-      --box-ink: #000000;
-      --fade: 50%;
-      --muted: #8ca3ac;
-      --progress: 12%;
-    }
-    html { background: var(--bg); overflow-x: hidden; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: var(--bg);
-      background-image: linear-gradient(to bottom, var(--bar), var(--bg) var(--fade));
-      background-repeat: no-repeat;
-      color: var(--ink);
-      font: 13px/1.231 arial, helvetica, clean, sans-serif;
-      text-align: center;
-    }
     #page {
-      min-height: 100vh;
-      box-sizing: border-box;
-      padding: 10px 5px 0;
-      display: grid;
-      grid-template-rows: 1fr auto;
-      justify-items: center;
       transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
     }
     body.about-open #page {
       transform: translateX(-100%);
-    }
-    #doc {
-      width: 100%;
-      max-width: 750px;
-      box-sizing: border-box;
-      text-align: left;
-      align-self: center;
-      justify-self: center;
-    }
-    #hd {
-      margin-bottom: 10px;
-      text-align: center;
-    }
-    #hd h1 {
-      margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      font-size: clamp(22px, 6vw, 38px);
-      font-weight: bold;
-      line-height: 1.1;
-      color: var(--ink);
-    }
-    #hd h1 .icon {
-      height: 0.72em;
-      height: 1cap;
-      width: auto;
-      vertical-align: baseline;
-      margin-left: 0.15em;
-      image-rendering: crisp-edges;
-      image-rendering: pixelated;
-    }
-    .box-outer {
-      border: 1px solid var(--ink);
-      background: var(--box);
-      margin-bottom: .5em;
-      padding-bottom: .5em;
-    }
-    .boxbar {
-      background: var(--bar);
-      color: var(--ink);
-      padding-left: .5em;
-      padding-right: .5em;
-      line-height: 2em;
-      text-align: center;
-    }
-    .boxbar h2 {
-      margin: 0;
-      padding: 0;
-      font-weight: bold;
-      font-size: clamp(13px, 3.4vw, 17px);
-      line-height: 2em;
-      color: var(--ink);
     }
     #tagline {
       margin: 0;
@@ -104,12 +27,6 @@
       position: absolute;
       left: 100%;
       top: 0;
-    }
-    .boxcontent {
-      padding: .5em;
-      line-height: 130%;
-      color: var(--box-ink);
-      text-align: center;
     }
     .runner {
       display: block;
@@ -195,24 +112,6 @@
       letter-spacing: 1px;
       line-height: 1.2;
       color: var(--muted);
-    }
-    #copyright {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 6px 8px 8px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px 12px;
     }
     @media (max-width: 480px) {
       .runner { height: 96px; }
@@ -363,6 +262,24 @@
               <img src="assets/usagi-run.gif" alt="Chibi Usagi girl running" class="runner">
               <div class="progress-label" aria-hidden="true">12% - Loading</div>
               <div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="box-outer recent-posts">
+          <div class="box-inner">
+            <div class="boxbar"><h2>recent posts</h2></div>
+            <div class="boxcontent">
+              <ul class="post-list">
+                <li>
+                  <a href="blog/lorem-ipsum-dolor-sit-amet/">Lorem ipsum dolor sit amet</a>
+                  <time class="post-date" datetime="2026-12-18">December 18, 2026</time>
+                </li>
+                <li>
+                  <a href="blog/consectetur-adipiscing-elit/">Consectetur adipiscing elit</a>
+                  <time class="post-date" datetime="2026-12-11">December 11, 2026</time>
+                </li>
+              </ul>
+              <div class="posts-more"><a href="blog/">all posts →</a></div>
             </div>
           </div>
         </div>
