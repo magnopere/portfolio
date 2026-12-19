@@ -157,8 +157,21 @@ body {
 }
 .post-body {
   padding: 0.75em 0.75em 0.25em;
-  text-align: left;
-  line-height: 150%;
+  text-align: justify;
+  line-height: 20px;
+}
+.post-body::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+.post-body .bloghead {
+  float: left;
+  width: 128px;
+  height: 128px;
+  margin: 0 12px 12px 0;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
 }
 .post-body p {
   margin: 0 0 1em;
@@ -170,6 +183,7 @@ body {
   margin: 0 0 1em;
   font-size: 11px;
   color: var(--muted);
+  text-align: left;
 }
 .back-link {
   display: inline-block;
