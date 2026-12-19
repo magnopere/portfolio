@@ -288,6 +288,12 @@
       padding: 0 12px;
       line-height: 140%;
     }
+    .profile-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
     .profile-name {
       margin: 0;
       font-size: 15px;
@@ -383,8 +389,10 @@
           <div class="boxbar"><h2 id="about-title">about</h2></div>
           <div class="boxcontent profiles">
             <div class="profile">
-              <div class="profile-name">benny</div>
-              <p class="profile-subtitle">clueless human</p>
+              <div class="profile-head">
+                <div class="profile-name">benny</div>
+                <p class="profile-subtitle">clueless human</p>
+              </div>
               <img class="profile-avatar" src="assets/artwork/benny_bio_small.png" alt="benny">
               <div class="profile-bio">
                 <ul>
@@ -411,8 +419,10 @@
               </div>
             </div>
             <div class="profile">
-              <div class="profile-name">ren</div>
-              <p class="profile-subtitle">pet agent</p>
+              <div class="profile-head">
+                <div class="profile-name">ren</div>
+                <p class="profile-subtitle">pet agent</p>
+              </div>
               <img class="profile-avatar" src="assets/artwork/ren_bio_small.png" alt="ren">
               <div class="profile-bio">
                 <ul>
