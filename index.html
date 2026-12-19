@@ -9,7 +9,8 @@
     #page {
       transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    body.about-open #page {
+    body.about-open #page,
+    body.blog-open #page {
       transform: translateX(-100%);
     }
     #tagline {
@@ -130,7 +131,8 @@
       color: var(--ink);
       text-decoration: underline;
     }
-    #about-page {
+    #about-page,
+    #blog-page {
       position: fixed;
       inset: 0;
       z-index: 2147483647;
@@ -145,7 +147,8 @@
       transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
       pointer-events: none;
     }
-    body.about-open #about-page {
+    body.about-open #about-page,
+    body.blog-open #blog-page {
       transform: translateX(0);
       pointer-events: auto;
     }
@@ -241,7 +244,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       #page,
-      #about-page { transition-duration: 0.01ms; }
+      #about-page,
+      #blog-page { transition-duration: 0.01ms; }
     }
   </style>
 </head>
@@ -271,15 +275,15 @@
             <div class="boxcontent">
               <ul class="post-list">
                 <li>
-                  <a href="blog/lorem-ipsum-dolor-sit-amet/">Lorem ipsum dolor sit amet</a>
+                  <a href="/blog/lorem-ipsum-dolor-sit-amet/">Lorem ipsum dolor sit amet</a>
                   <time class="post-date" datetime="2026-12-18">December 18, 2026</time>
                 </li>
                 <li>
-                  <a href="blog/consectetur-adipiscing-elit/">Consectetur adipiscing elit</a>
+                  <a href="/blog/consectetur-adipiscing-elit/">Consectetur adipiscing elit</a>
                   <time class="post-date" datetime="2026-12-11">December 11, 2026</time>
                 </li>
               </ul>
-              <div class="posts-more"><a href="blog/">all posts →</a></div>
+              <div class="posts-more"><a href="/blog/">all posts →</a></div>
             </div>
           </div>
         </div>
@@ -368,6 +372,15 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="blog-page" aria-hidden="true" inert aria-label="blog">
+    <div class="about-inner">
+      <div class="about-top">
+        <button type="button" id="blog-close" class="about-close">← exit</button>
+      </div>
+      <div id="blog-content"></div>
     </div>
   </section>
 
@@ -704,6 +717,97 @@
         closeAbout();
       }
     });
+  </script>
+  <script>
+    (() => {
+      const blogPage = document.getElementById("blog-page");
+      const blogContent = document.getElementById("blog-content");
+      const blogClose = document.getElementById("blog-close");
+      const rootPage = document.getElementById("page");
+      const homeTitle = document.title;
+      let returnFocus = null;
+      let loadId = 0;
+
+      function showBlogPage() {
+        if (!document.body.classList.contains("blog-open")) {
+          returnFocus = returnFocus || document.activeElement;
+        }
+        document.body.classList.add("blog-open");
+        rootPage.inert = true;
+        blogPage.inert = false;
+        blogPage.setAttribute("aria-hidden", "false");
+      }
+
+      function hideBlogPage() {
+        if (!document.body.classList.contains("blog-open")) return;
+        document.body.classList.remove("blog-open");
+        rootPage.inert = false;
+        blogPage.inert = true;
+        blogPage.setAttribute("aria-hidden", "true");
+        document.title = homeTitle;
+        if (returnFocus && typeof returnFocus.focus === "function") {
+          returnFocus.focus({ preventScroll: true });
+        }
+        returnFocus = null;
+      }
+
+      async function loadBlog(url, { push = true } = {}) {
+        const id = ++loadId;
+        try {
+          const response = await fetch(url, { headers: { Accept: "text/html" } });
+          if (!response.ok) throw new Error("blog page unavailable");
+          const html = await response.text();
+          if (id !== loadId) return;
+          const parsed = new DOMParser().parseFromString(html, "text/html");
+          const body = parsed.getElementById("bd");
+          if (!body) throw new Error("blog content unavailable");
+          blogContent.innerHTML = body.innerHTML;
+          if (push) history.pushState({ blog: true }, "", url);
+          document.title = parsed.title || homeTitle;
+          showBlogPage();
+          blogPage.scrollTop = 0;
+          blogClose.focus({ preventScroll: true });
+        } catch (error) {
+          if (id === loadId) window.location.href = url;
+        }
+      }
+
+      function goHome() {
+        if (location.pathname !== "/") {
+          history.pushState({}, "", "/");
+        }
+        hideBlogPage();
+      }
+
+      blogClose.addEventListener("click", goHome);
+
+      document.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
+        if (!anchor || anchor.target) return;
+        const url = new URL(anchor.href, location.href);
+        if (url.origin !== location.origin) return;
+        if (url.pathname === "/blog/" || url.pathname.startsWith("/blog/")) {
+          event.preventDefault();
+          loadBlog(url.pathname + url.search + url.hash);
+        }
+      });
+
+      window.addEventListener("popstate", () => {
+        if (location.pathname === "/blog/" || location.pathname.startsWith("/blog/")) {
+          loadBlog(location.pathname + location.search + location.hash, { push: false });
+        } else if (location.pathname === "/") {
+          hideBlogPage();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && document.body.classList.contains("blog-open")) {
+          goHome();
+        }
+      });
+    })();
   </script>
   <script src="assets/webamp/webamp.bundle.min.js"></script>
   <script>
